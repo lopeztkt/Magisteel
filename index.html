@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a2d">
+  <title>MaquiSteel | Laboratorio de Transporte</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="login-view" class="login-view">
+    <section class="login-brand" aria-label="Información institucional">
+      <div class="brand-lockup">
+        <div class="brand-mark">M</div>
+        <div>
+          <strong>MAQUISTEEL</strong>
+          <span>Laboratorio industrial</span>
+        </div>
+      </div>
+      <div class="brand-copy">
+        <span class="eyebrow">Investigación de operaciones</span>
+        <h1>Asignación inteligente de <em>carga productiva.</em></h1>
+        <p>Optimiza capacidad interna, horas extra y maquila para cubrir pedidos de corte láser al menor costo.</p>
+      </div>
+      <div class="brand-stats">
+        <div><span>Oferta</span></div>
+        <div><span>Demanda</span></div>
+        <div><span>Recursos</span></div>
+      </div>
+    </section>
+
+    <main class="login-panel">
+      <form id="login-form" class="login-card">
+        <div class="login-heading">
+          <span class="step-label">Acceso al laboratorio</span>
+          <h2>Iniciar sesión</h2>
+          <p>Identifica tu sesión de trabajo.</p>
+        </div>
+        <div class="field-grid">
+          <label>Nombre(s)<input id="nombre" required autocomplete="given-name" placeholder="Christian Alejandro"></label>
+          <label>Apellido(s)<input id="apellido" required autocomplete="family-name" placeholder="Martínez Ramírez"></label>
+        </div>
+        <label>Matrícula<input id="matricula" required inputmode="numeric" placeholder="Ej. 202300123"></label>
+        <label>Carrera
+          <select id="carrera" required>
+            <option value="" selected disabled>Selecciona una carrera</option>
+            <option>Ingeniería en Procesos Productivos</option>
+            <option>TSU en Procesos Industriales</option>
+            <option>Ingeniería en Mecatrónica</option>
+            <option>Ingeniería en Desarrollo y Gestión de Software</option>
+            <option>Otra carrera UTSC</option>
+          </select>
+        </label>
+        <button class="primary-button" type="submit">Entrar al simulador <span>→</span></button>
+      </form>
+    </main>
+  </div>
+
+  <div id="app-view" class="app-view hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small">M</div>
+        <div><strong>MAQUISTEEL</strong></div>
+      </div>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <a class="active" href="#resumen"><span>01</span>Resumen</a>
+        <a href="#matriz"><span>02</span>Simulador</a>
+        <a href="#sensibilidad"><span>03</span>Sensibilidad</a>
+        <a href="#historial"><span>04</span>Historial</a>
+      </nav>
+      <div class="session-card">
+        <span class="avatar" id="avatar">CM</span>
+        <div><strong id="session-name">Usuario</strong><small id="session-detail">Matrícula · Carrera</small></div>
+        <button id="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">↗</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <span class="breadcrumb">Investigación de operaciones / Método de transporte</span>
+          <h1 id="resumen">Tablero de asignación</h1>
+        </div>
+        <div class="top-actions">
+          <button id="reset-btn" class="secondary-button">Restablecer</button>
+          <button id="solve-btn" class="primary-button compact">Resolver modelo</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="Indicadores principales">
+        <article class="kpi-card">
+          <span>Costo mínimo</span><strong id="kpi-cost">$262.50</strong><small class="positive">Solución ilustrativa</small>
+        </article>
+        <article class="kpi-card">
+          <span>Demanda cubierta</span><strong id="kpi-demand">135 h</strong><small>de 135 h requeridas</small>
+        </article>
+        <article class="kpi-card">
+          <span>Utilización</span><strong id="kpi-util">96.43%</strong><div class="progress"><i id="util-bar"></i></div>
+        </article>
+        <article class="kpi-card">
+          <span>Capacidad ociosa</span><strong id="kpi-idle">5 h</strong><small>3.57% de la oferta</small>
+        </article>
+      </section>
+
+      <section id="matriz" class="panel matrix-panel">
+        <div class="panel-header">
+          <div><span class="section-number">02</span><h2>Matriz de transporte</h2></div>
+          <button id="download-btn" class="text-button">Descargar CSV ↓</button>
+        </div>
+        <div class="matrix-scroll">
+          <table class="matrix-table">
+            <thead><tr id="matrix-head"></tr></thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+        <div id="validation" class="validation"></div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel allocation-panel">
+          <div class="panel-header"><div><span class="section-number">03</span><h2>Asignación por recurso</h2></div></div>
+          <div id="allocation-chart" class="allocation-chart"></div>
+        </article>
+        <article id="sensibilidad" class="panel sensitivity-panel">
+          <div class="panel-header"><div><span class="section-number">04</span><h2>Revisión de sensibilidad</h2></div></div>
+          <div class="sensitivity-control">
+            <div><span>Maquila · Pedido C</span><strong id="sensitivity-value">$2.50/h</strong></div>
+            <input id="sensitivity-range" type="range" min="250" max="500" value="250" step="25">
+          </div>
+          <div class="scenario-result">
+            <span>Costo actual bajo este escenario</span>
+            <strong id="scenario-cost">$262.50</strong>
+            <small id="scenario-change">Sin cambio respecto a la base</small>
+          </div>
+        </article>
+      </section>
+
+      <section id="historial" class="panel history-panel">
+        <div class="panel-header">
+          <div><span class="section-number">05</span><h2>Historial de movimientos</h2></div>
+          <button id="clear-history-btn" class="text-button danger">Limpiar</button>
+        </div>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel formula-panel" aria-labelledby="formula-title">
+        <div class="panel-header">
+          <div><span class="section-number">06</span><h2 id="formula-title">Fórmula del modelo de transporte</h2></div>
+        </div>
+        <div class="formula-content">
+          <p><strong>Función objetivo:</strong> <span>Z = Σ<sub>i</sub> Σ<sub>j</sub> c<sub>ij</sub>x<sub>ij</sub></span></p>
+          <p><strong>Restricciones:</strong> <span>Σ<sub>j</sub>x<sub>ij</sub> ≤ S<sub>i</sub></span> &nbsp;|&nbsp; <span>Σ<sub>i</sub>x<sub>ij</sub> = D<sub>j</sub></span> &nbsp;|&nbsp; <span>x<sub>ij</sub> ≥ 0</span></p>
+        </div>
+      </section>
+
+      <footer class="project-footer">Pedro Antonio Lopez Perales</footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
